@@ -41,6 +41,7 @@ After selling this software for many years, we decided to stop developing it, so
 + Written in C++
 + Maya scripts written in MEL
 + Builds for Windows, macOS and Linux
++ **Maya 2024 support added** (64-bit only)
 
 If you are prompted for a license key, you can use the following:
 
@@ -103,19 +104,20 @@ To add a new configuration for another version of Maya:
 + In "Action solution configuration" select "New"
 + Select the latest release version of Maya from the list of "Copy settings from"
 + Make the name the same format but replace the version number
-+ Make sure that the 32 and 64-bit settings are correct
++ Make sure that the 32 and 64-bit settings are correct (Note: Maya 2024 and later are 64-bit only)
 
 + Once the new configuration is created you'll need to configure the project for that configuration:
 	+ Right-click on the UVAutoRatio project and go to Properties
 	+ Select C/C++ > General
-		+ Edit "Additional Include Directories" to point the location of that versions include files.  For example in Maya 2011 it would read "$(MAYALIBBASE)\Common\2011;"
+		+ Edit "Additional Include Directories" to point the location of that versions include files.  For example in Maya 2011 it would read "$(MAYALIBBASE)\Common\2011;" or for Maya 2024 it would read "$(MAYALIBBASE)\Common\2024;"
 	+ Select C/C++ > Preprocessor
-		+ Make sure the list contains an entry for your version of Maya.  For 2011 use "MAYA2011".  This preprocessor is used later when including the Maya SDK headers to exclude or include certain features based on the version we're building for.
-	+ Select Linker > General 
-		+ Set the Output File property to match your Maya version number.  For 2011 it should read "$(OutDir)\UVAutoRatioPro2011.mll"
-		+ Set Additional Library Directories to point to the relevent Maya SDK folder.  
+		+ Make sure the list contains an entry for your version of Maya.  For 2011 use "MAYA2011", for 2024 use "MAYA2024".  This preprocessor is used later when including the Maya SDK headers to exclude or include certain features based on the version we're building for.
+	+ Select Linker > General
+		+ Set the Output File property to match your Maya version number.  For 2011 it should read "$(OutDir)\UVAutoRatioPro2011.mll", for 2024 it should read "$(OutDir)\UVAutoRatioPro2024.mll"
+		+ Set Additional Library Directories to point to the relevent Maya SDK folder.
 			For Maya 2011 32-bit it would read "$(OutDir)";"$(MAYALIBBASE)\Windows\2011\lib";
 			For Maya 2011 64-bit it would read "$(OutDir)";"$(MAYALIBBASE)\Windows\2011\lib64";
+			For Maya 2024 64-bit it would read "$(OutDir)";"$(MAYALIBBASE)\Windows\2024\lib64";
 
 ## Compiling for MacOSX
 
